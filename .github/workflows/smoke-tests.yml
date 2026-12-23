@@ -25,6 +25,9 @@ jobs:
         run: docker run --rm rtl_433-test:latest which rtl_test
       - name: rtl_power binary exists
         run: docker run --rm rtl_433-test:latest which rtl_power
+      # Needs librtlsdr >= 2.0.3; older releases leave the V4L deaf (#164).
+      - name: librtlsdr supports the RTL-SDR Blog V4L
+        run: docker run --rm rtl_433-test:latest grep -q "Blog V4L" /usr/lib/librtlsdr.so.0
       - name: gnuplot binary exists
         run: docker run --rm rtl_433-test:latest which gnuplot
       - name: rtl_433 --help runs
