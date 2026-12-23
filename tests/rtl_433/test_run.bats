@@ -367,6 +367,27 @@ EOF
     [ "$output" = "1-1.4" ]
 }
 
+# --- resolve_addon_host ------------------------------------------------------
+
+@test "resolve_addon_host prefers the hostname bashio reports" {
+    bashio::var.has_value() { [ -n "$1" ]; }
+    bashio::app.hostname() { printf 'a0d7b954-rtl433'; }
+    SUPERVISOR_TOKEN=""
+    run resolve_addon_host
+    [ "$status" -eq 0 ]
+    [ "$output" = "a0d7b954-rtl433" ]
+}
+
+@test "resolve_addon_host falls back to the Supervisor payload" {
+    bashio::var.has_value() { [ -n "$1" ]; }
+    bashio::app.hostname() { return 1; }
+    SUPERVISOR_TOKEN="token"
+    curl() { printf '{"result":"ok","data":{"hostname":"a0d7b954-rtl433"}}'; }
+    run resolve_addon_host
+    [ "$status" -eq 0 ]
+    [ "$output" = "a0d7b954-rtl433" ]
+}
+
 # --- resolve_addon_slug / host_conf_path -------------------------------------
 
 # The add-on config directory is '/config' inside the container but
@@ -375,7 +396,7 @@ EOF
 # then a direct Supervisor query) and the translation itself.
 
 @test "resolve_addon_slug prefers the slug bashio reports" {
-    bashio::addons() { printf 'a0d7b954_rtl433'; }
+    bashio::app.slug() { printf 'a0d7b954_rtl433'; }
     SUPERVISOR_TOKEN=""
     run resolve_addon_slug
     [ "$status" -eq 0 ]
@@ -383,7 +404,7 @@ EOF
 }
 
 @test "resolve_addon_slug falls back to the Supervisor payload's first slug" {
-    bashio::addons() { printf 'null'; }
+    bashio::app.slug() { printf 'null'; }
     SUPERVISOR_TOKEN="token"
     curl() { printf '{"result":"ok","data":{"slug":"a0d7b954_rtl433","repository":{"slug":"core"}}}'; }
     run resolve_addon_slug
@@ -392,7 +413,7 @@ EOF
 }
 
 @test "resolve_addon_slug emits nothing without bashio or a Supervisor token" {
-    bashio::addons() { return 1; }
+    bashio::app.slug() { return 1; }
     SUPERVISOR_TOKEN=""
     run resolve_addon_slug
     [ "$status" -eq 0 ]

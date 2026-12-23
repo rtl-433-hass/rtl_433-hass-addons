@@ -652,7 +652,7 @@ remove_discovery_state() {
 }
 
 # Resolve the host Home Assistant should connect to for this add-on. Prefers the
-# Supervisor-assigned hostname (bashio::addon.hostname, which wraps
+# Supervisor-assigned hostname (bashio::app.hostname, which wraps
 # '/addons/self/info') so the value stays correct across restarts and networks;
 # when that helper is missing or returns nothing it queries the Supervisor
 # endpoint directly. Prints the hostname (empty if it cannot be determined, e.g.
@@ -660,9 +660,9 @@ remove_discovery_state() {
 # advertises the host) and surface_radio_status (which surfaces it for the user).
 resolve_addon_host() {
     local host=""
-    if bashio::var.has_value "$(bashio::addon.hostname 2>/dev/null)"
+    if bashio::var.has_value "$(bashio::app.hostname 2>/dev/null)"
     then
-        host="$(bashio::addon.hostname)"
+        host="$(bashio::app.hostname)"
     elif [ -n "${SUPERVISOR_TOKEN:-}" ]
     then
         host="$(curl -s -H "Authorization: Bearer ${SUPERVISOR_TOKEN}" \
@@ -681,7 +681,7 @@ resolve_addon_host() {
 # no SUPERVISOR_TOKEN).
 resolve_addon_slug() {
     local slug=""
-    slug="$(bashio::addons 'self' 'addons.self.slug' '.slug' 2>/dev/null)" || slug=""
+    slug="$(bashio::app.slug 2>/dev/null)" || slug=""
     case "$slug" in
         null|false) slug="" ;;
     esac
