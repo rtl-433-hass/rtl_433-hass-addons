@@ -1,0 +1,5 @@
+self-hosted-runner:
+  # GitHub-hosted labels that the latest actionlint release doesn't know yet.
+  # Remove once https://github.com/rhysd/actionlint/issues/682 is released.
+  labels:
+    - ubuntu-26.04
