@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0
+
+_2026-12-23_ · [Compare](https://github.com/rtl-433-hass/rtl_433-hass-addons/compare/v0.8.2...v0.9.0)
+
+
+### Features
+
+* support the RTL-SDR Blog V4L by updating librtlsdr to 2.0.3 ([#178](https://github.com/rtl-433-hass/rtl_433-hass-addons/issues/178)) ([ec00fe0](https://github.com/rtl-433-hass/rtl_433-hass-addons/commit/ec00fe008168cd06dc53fcbd61726d8c600cb83a)), refs [#164](https://github.com/rtl-433-hass/rtl_433-hass-addons/issues/164)
+
 ## 0.8.2
 
 _2026-09-01_ · [Compare](https://github.com/rtl-433-hass/rtl_433-hass-addons/compare/v0.8.1...v0.8.2)
