@@ -73,12 +73,20 @@ ENV LANG=C.UTF-8
 # DL3018 (pin apk versions) is ignored on purpose: Alpine removes superseded
 # package versions from its repos, so exact pins break the build as soon as a
 # patch ships upstream.
+#
+# librtlsdr 2.0.3 is the first release to support the RTL-SDR Blog V4L, but
+# Alpine 3.24 ships 2.0.2. Install just librtlsdr and rtl-sdr from Alpine 3.25;
+# the "@v325" tag keeps every other package on the base image's release. Drop the
+# tagged repository and the two "@v325" suffixes once BUILD_FROM is on 3.25+.
+# The smoke test workflow fails as a reminder when that happens.
+# https://github.com/rtl-433-hass/rtl_433-hass-addons/issues/164
 # hadolint ignore=DL3018
-RUN apk add --no-cache \
+RUN echo "@v325 https://dl-cdn.alpinelinux.org/alpine/v3.25/main" >> /etc/apk/repositories \
+    && apk add --no-cache \
     libusb \
     hackrf \
-    librtlsdr \
-    rtl-sdr \
+    librtlsdr@v325 \
+    rtl-sdr@v325 \
     gnuplot \
     soapy-sdr \
     sed
