@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.1
+
+_2026-12-23_ · [Compare](https://github.com/rtl-433-hass/rtl_433-hass-addons/compare/v0.9.0...v0.9.1)
+
+
+### Bug Fixes
+
+* replace deprecated bashio addon functions ([da52fcd](https://github.com/rtl-433-hass/rtl_433-hass-addons/commit/da52fcd67db5499b45917da458556faad992a66e)), refs [#180](https://github.com/rtl-433-hass/rtl_433-hass-addons/issues/180)
+
 ## 0.9.0
 
 _2026-12-23_ · [Compare](https://github.com/rtl-433-hass/rtl_433-hass-addons/compare/v0.8.2...v0.9.0)
