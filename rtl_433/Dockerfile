@@ -78,6 +78,7 @@ ENV LANG=C.UTF-8
 # Alpine 3.24 ships 2.0.2. Install just librtlsdr and rtl-sdr from Alpine 3.25;
 # the "@v325" tag keeps every other package on the base image's release. Drop the
 # tagged repository and the two "@v325" suffixes once BUILD_FROM is on 3.25+.
+# The smoke test workflow fails as a reminder when that happens.
 # https://github.com/rtl-433-hass/rtl_433-hass-addons/issues/164
 # hadolint ignore=DL3018
 RUN echo "@v325 https://dl-cdn.alpinelinux.org/alpine/v3.25/main" >> /etc/apk/repositories \

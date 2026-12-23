@@ -28,6 +28,14 @@ jobs:
       # Needs librtlsdr >= 2.0.3; older releases leave the V4L deaf (#164).
       - name: librtlsdr supports the RTL-SDR Blog V4L
         run: docker run --rm rtl_433-test:latest grep -q "Blog V4L" /usr/lib/librtlsdr.so.0
+      # Reminder that blocks Renovate's base image PR from merging until the
+      # temporary Alpine 3.25 packages in rtl_433/Dockerfile are cleaned up.
+      - name: Alpine 3.25 librtlsdr pin is still needed
+        run: |
+          if ! docker run --rm rtl_433-test:latest grep '^3\.24\.' /etc/alpine-release; then
+            echo "::error file=rtl_433/Dockerfile::The base image is no longer Alpine 3.24. Remove the @v325 repository and package suffixes from rtl_433/Dockerfile, then delete this step. See #164."
+            exit 1
+          fi
       - name: gnuplot binary exists
         run: docker run --rm rtl_433-test:latest which gnuplot
       - name: rtl_433 --help runs
